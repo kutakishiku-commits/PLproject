@@ -3,7 +3,14 @@ import java.util.Scanner;
 public class Main {
 
     enum Language { KYRGYZ, ENGLISH, RUSSIAN }
-    //                       КЫРГЫЗЧА
+
+    // Function 1: adds a word to the StringBuilder (with a space if there is already text)
+    private static void appendWord(StringBuilder sb, String word) {
+        if (sb.length() > 0) sb.append(" ");
+        sb.append(word);
+    }
+
+    // ============================= KYRGYZ =============================
     private static final String[] KY_ONES = {
             "", "бир", "эки", "үч", "төрт", "беш", "алты", "жети", "сегиз", "тогуз"
     };
@@ -12,32 +19,23 @@ public class Main {
             "", "он", "жыйырма", "отуз", "кырк", "элүү", "алтымыш", "жетимиш", "сексен", "токсон"
     };
 
+    // Function 2: Kyrgyz words for 1..999
     private static String kyUpTo999(int num) {
         StringBuilder result = new StringBuilder();
 
         int hundreds = num / 100;
-        int remainder = num % 100;
-        int tens = remainder / 10;
-        int ones = remainder % 10;
+        int tens = (num % 100) / 10;
+        int ones = num % 10;
 
         if (hundreds > 0) {
-            if (hundreds == 1) {
-                result.append("жүз");
-            } else {
-                result.append(KY_ONES[hundreds]).append(" жүз");
-            }
+            appendWord(result, hundreds == 1 ? "жүз" : KY_ONES[hundreds] + " жүз");
         }
-        if (tens > 0) {
-            if (result.length() > 0) result.append(" ");
-            result.append(KY_TENS[tens]);
-        }
-        if (ones > 0) {
-            if (result.length() > 0) result.append(" ");
-            result.append(KY_ONES[ones]);
-        }
+        if (tens > 0) appendWord(result, KY_TENS[tens]);
+        if (ones > 0) appendWord(result, KY_ONES[ones]);
         return result.toString();
     }
 
+    // Function 3: Kyrgyz words for 0..1000000
     private static String kyConvert(int number) {
         if (number == 0) return "нөл";
         if (number == 1_000_000) return "бир миллион";
@@ -47,19 +45,13 @@ public class Main {
         int remainder = number % 1000;
 
         if (thousands > 0) {
-            if (thousands == 1) {
-                result.append("миң");
-            } else {
-                result.append(kyUpTo999(thousands)).append(" миң");
-            }
+            appendWord(result, thousands == 1 ? "миң" : kyUpTo999(thousands) + " миң");
         }
-        if (remainder > 0) {
-            if (result.length() > 0) result.append(" ");
-            result.append(kyUpTo999(remainder));
-        }
+        if (remainder > 0) appendWord(result, kyUpTo999(remainder));
         return result.toString();
     }
-    //                        ENGLISH
+
+    // ============================= ENGLISH =============================
     private static final String[] EN_ONES = {
             "", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
             "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
@@ -70,6 +62,7 @@ public class Main {
             "", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"
     };
 
+    // Function 4: English words for 1..999
     private static String enUpTo999(int num) {
         StringBuilder result = new StringBuilder();
 
@@ -77,23 +70,21 @@ public class Main {
         int remainder = num % 100;
 
         if (hundreds > 0) {
-            result.append(EN_ONES[hundreds]).append(" hundred");
+            appendWord(result, EN_ONES[hundreds] + " hundred");
         }
-
         if (remainder > 0) {
-            if (result.length() > 0) result.append(" ");
             if (remainder < 20) {
-                result.append(EN_ONES[remainder]);
+                appendWord(result, EN_ONES[remainder]);
             } else {
-                result.append(EN_TENS[remainder / 10]);
-                if (remainder % 10 > 0) {
-                    result.append("-").append(EN_ONES[remainder % 10]);
-                }
+                String word = EN_TENS[remainder / 10];
+                if (remainder % 10 > 0) word += "-" + EN_ONES[remainder % 10];
+                appendWord(result, word);
             }
         }
         return result.toString();
     }
 
+    // Function 5: English words for 0..1000000
     private static String enConvert(int number) {
         if (number == 0) return "zero";
         if (number == 1_000_000) return "one million";
@@ -102,21 +93,17 @@ public class Main {
         int thousands = number / 1000;
         int remainder = number % 1000;
 
-        if (thousands > 0) {
-            result.append(enUpTo999(thousands)).append(" thousand");
-        }
-        if (remainder > 0) {
-            if (result.length() > 0) result.append(" ");
-            result.append(enUpTo999(remainder));
-        }
+        if (thousands > 0) appendWord(result, enUpTo999(thousands) + " thousand");
+        if (remainder > 0) appendWord(result, enUpTo999(remainder));
         return result.toString();
     }
-    //                        РУССКИЙ
+
+    // ============================= RUSSIAN =============================
     private static final String[] RU_ONES_M = {
             "", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять"
     };
 
-    // Женский род
+    // Feminine forms (used for thousands: одна, две)
     private static final String[] RU_ONES_F = {
             "", "одна", "две", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять"
     };
@@ -136,6 +123,7 @@ public class Main {
             "шестьсот", "семьсот", "восемьсот", "девятьсот"
     };
 
+    // Function 6: Russian words for 1..999 (feminine = true for thousands)
     private static String ruUpTo999(int num, boolean feminine) {
         StringBuilder result = new StringBuilder();
 
@@ -144,27 +132,18 @@ public class Main {
         int tens = remainder / 10;
         int ones = remainder % 10;
 
-        if (hundreds > 0) {
-            result.append(RU_HUNDREDS[hundreds]);
-        }
+        if (hundreds > 0) appendWord(result, RU_HUNDREDS[hundreds]);
 
         if (remainder >= 10 && remainder <= 19) {
-            if (result.length() > 0) result.append(" ");
-            result.append(RU_TEENS[remainder - 10]);
+            appendWord(result, RU_TEENS[remainder - 10]);
         } else {
-            if (tens > 0) {
-                if (result.length() > 0) result.append(" ");
-                result.append(RU_TENS[tens]);
-            }
-            if (ones > 0) {
-                if (result.length() > 0) result.append(" ");
-                result.append(feminine ? RU_ONES_F[ones] : RU_ONES_M[ones]);
-            }
+            if (tens > 0) appendWord(result, RU_TENS[tens]);
+            if (ones > 0) appendWord(result, feminine ? RU_ONES_F[ones] : RU_ONES_M[ones]);
         }
         return result.toString();
     }
 
-    //1 тысяча, 2 тысячи, 5 тысяч, 11 тысяч, 21 тысяча
+    // Function 7: the right form of "тысяча" (1 тысяча, 2 тысячи, 5 тысяч, 11 тысяч, 21 тысяча)
     private static String ruThousandWord(int n) {
         int lastTwo = n % 100;
         int last = n % 10;
@@ -174,6 +153,7 @@ public class Main {
         return "тысяч";
     }
 
+    // Function 8: Russian words for 0..1000000
     private static String ruConvert(int number) {
         if (number == 0) return "ноль";
         if (number == 1_000_000) return "один миллион";
@@ -183,17 +163,15 @@ public class Main {
         int remainder = number % 1000;
 
         if (thousands > 0) {
-            result.append(ruUpTo999(thousands, true))
-                    .append(" ")
-                    .append(ruThousandWord(thousands));
+            appendWord(result, ruUpTo999(thousands, true) + " " + ruThousandWord(thousands));
         }
-        if (remainder > 0) {
-            if (result.length() > 0) result.append(" ");
-            result.append(ruUpTo999(remainder, false));
-        }
+        if (remainder > 0) appendWord(result, ruUpTo999(remainder, false));
         return result.toString();
     }
-    //                   ОБЩИЙ МЕТОД
+
+    // ========================== COMMON METHOD ==========================
+
+    // Function 9: chooses the right language
     public static String convert(int number, Language lang) {
         if (number < 0 || number > 1_000_000) {
             throw new IllegalArgumentException("0..1000000");
@@ -205,7 +183,10 @@ public class Main {
             default:      return "";
         }
     }
-    //                         MAIN
+
+    // ============================== MAIN ==============================
+
+    // Function 10: menu, input, validation and output
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
