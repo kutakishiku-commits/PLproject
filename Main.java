@@ -4,7 +4,7 @@ public class Main {
 
     enum Language { KYRGYZ, ENGLISH, RUSSIAN }
 
-    // Function 1: adds a word to the StringBuilder (with a space if there is already text)
+
     private static void appendWord(StringBuilder sb, String word) {
         if (sb.length() > 0) sb.append(" ");
         sb.append(word);
@@ -19,7 +19,7 @@ public class Main {
             "", "он", "жыйырма", "отуз", "кырк", "элүү", "алтымыш", "жетимиш", "сексен", "токсон"
     };
 
-    // Function 2: Kyrgyz words for 1..999
+    // Kyrgyz words for 1..999
     private static String kyUpTo999(int num) {
         StringBuilder result = new StringBuilder();
 
@@ -35,7 +35,7 @@ public class Main {
         return result.toString();
     }
 
-    // Function 3: Kyrgyz words for 0..1000000
+    //Kyrgyz words for 0..1000000
     private static String kyConvert(int number) {
         if (number == 0) return "нөл";
         if (number == 1_000_000) return "бир миллион";
@@ -62,7 +62,7 @@ public class Main {
             "", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"
     };
 
-    // Function 4: English words for 1..999
+    // English words for 1..999
     private static String enUpTo999(int num) {
         StringBuilder result = new StringBuilder();
 
@@ -84,7 +84,7 @@ public class Main {
         return result.toString();
     }
 
-    // Function 5: English words for 0..1000000
+    // English words for 0..1000000
     private static String enConvert(int number) {
         if (number == 0) return "zero";
         if (number == 1_000_000) return "one million";
@@ -123,7 +123,7 @@ public class Main {
             "шестьсот", "семьсот", "восемьсот", "девятьсот"
     };
 
-    // Function 6: Russian words for 1..999 (feminine = true for thousands)
+    // Russian words for 1..999 (feminine = true for thousands)
     private static String ruUpTo999(int num, boolean feminine) {
         StringBuilder result = new StringBuilder();
 
@@ -143,7 +143,7 @@ public class Main {
         return result.toString();
     }
 
-    // Function 7: the right form of "тысяча" (1 тысяча, 2 тысячи, 5 тысяч, 11 тысяч, 21 тысяча)
+    // the right form of "тысяча" (1 тысяча, 2 тысячи, 5 тысяч, 11 тысяч, 21 тысяча)
     private static String ruThousandWord(int n) {
         int lastTwo = n % 100;
         int last = n % 10;
@@ -153,7 +153,7 @@ public class Main {
         return "тысяч";
     }
 
-    // Function 8: Russian words for 0..1000000
+    // Russian words for 0..1000000
     private static String ruConvert(int number) {
         if (number == 0) return "ноль";
         if (number == 1_000_000) return "один миллион";
@@ -171,7 +171,7 @@ public class Main {
 
     // ========================== COMMON METHOD ==========================
 
-    // Function 9: chooses the right language
+    // chooses the right language
     public static String convert(int number, Language lang) {
         if (number < 0 || number > 1_000_000) {
             throw new IllegalArgumentException("0..1000000");
@@ -186,7 +186,7 @@ public class Main {
 
     // ============================== MAIN ==============================
 
-    // Function 10: menu, input, validation and output
+    // menu, input, validation and output
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
