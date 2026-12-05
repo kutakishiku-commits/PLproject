@@ -1,6 +1,6 @@
 # Project: Number to Words Converter
 
-![Game Image](images/converter.png)
+![Game Image](/images/images.png)
 
 ## Prepared By: Nuran Kydyrov (SCA-25A)
 
@@ -16,7 +16,7 @@
 
 ### Presentation Link
 
-Click [here](https://docs.google.com/presentation/d/YOUR_PRESENTATION_ID/edit?usp=sharing) to open my presentation.
+Click [here](https://docs.google.com/presentation/d/1HbIE7ez2wrTPGRfTr-desQX4x_hLLBGo/edit?slide=id.p1#slide=id.p1) to open my presentation.
 
 ### Video Link
 
@@ -45,10 +45,10 @@ The program uses modular decomposition and consists of **10 functions grouped in
 In this project, I learned and applied `enum`, `switch`, and `throw new` for the first time:
 
 ```java
-// 1. Enum to represent supported languages safely
+
 enum Language { KYRGYZ, ENGLISH, RUSSIAN }
 
-// 2. Exception throwing (throw new) and switch statement for routing
+
 public static String convert(int number, Language lang) {
     if (number < 0 || number > 1_000_000) {
         throw new IllegalArgumentException("0..1000000");
@@ -64,14 +64,18 @@ public static String convert(int number, Language lang) {
 
 ### Screenshots
 
+![Game Image](/images/images.png)
+
 #### Language Selection & Kyrgyz Output
-![Kyrgyz Demo](images/screenshot_ky.png)
+![Kyrgyz Demo](/images/1.png)
 
 #### English Output
-![English Demo](images/screenshot_en.png)
+![English Demo](/images/2.png)
 
 #### Russian Output & Validation
-![Russian Demo](images/screenshot_ru.png)
+![Russian Demo](/images/3.png)
+
+![valid Demo](/images/error.png)
 
 ### Tests
 
