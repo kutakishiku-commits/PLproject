@@ -64,7 +64,7 @@ public static String convert(int number, Language lang) {
 
 ### Screenshots
 
-![Game Image](/images/images.png)
+![Game Image](/images/0.png)
 
 #### Language Selection & Kyrgyz Output
 ![Kyrgyz Demo](/images/1.png)
