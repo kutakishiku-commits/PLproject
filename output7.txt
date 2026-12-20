@@ -1,0 +1,5 @@
+Тилди тандаңыз / Choose language / Выберите язык:
+1 - Кыргызча
+2 - English
+3 - Русский
+> Enter a number from 0 to 1000000: one million
